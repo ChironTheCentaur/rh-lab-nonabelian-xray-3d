@@ -1,0 +1,18 @@
+{
+  "title": "3D Non-Abelian X-Ray Transform: Curved Smooth Matrix Pestov, Global Real-Analytic Gauge Equivalence, and SU(2) Witness in Lean 4",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "upload_type": "software",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "non-Abelian X-ray transform",
+    "Pestov identity",
+    "gauge equivalence",
+    "inverse problems"
+  ]
+}

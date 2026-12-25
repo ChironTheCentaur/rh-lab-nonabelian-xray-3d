@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 3D Non-Abelian X-Ray Transform — Curved Smooth Matrix Pestov, Global Real-Analytic Gauge Equivalence & SU(2) Witness
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization of the non-Abelian geodesic X-ray transform for matrix/Banach-algebra connections and Higgs fields: (1) curved 2D smooth non-Abelian gauge equivalence via a Frobenius-norm matrix Pestov energy identity under non-positive curvature K <= 0 and explicit coupling bound C_P * naSmoothMeffSq M_mu M_A M_Phi < 1 (with zero real-analyticity and zero unitarity restrictions); (2) global 3D cube smooth gauge equivalence obtained by gluing horizontal and vertical curved 2D slice gauges along every y-line via two-sided linear ODE uniqueness into a single boundary-fixing gauge g|_{dQ_L^3} = 1 intertwining (A_0, A_1, A_2, Phi); (3) global real-analytic non-Abelian gauge equivalence in every dimension d >= 2 for general Banach algebras R with zero smallness; and (4) an explicit non-commuting SU(2) witness in End_R(R^4) proving unitary parallel transport and identical unit-sphere scattering data for every smooth 3D cometric.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.DG
+  - math.AP
+  msc2020:
+  - 53C65
+  - 35R30
+  - 53C22
+sources:
+- title: The attenuated ray transform for connections and Higgs fields
+  authors:
+  - Gabriel P. Paternain
+  - Mikko Salo
+  - Gunther Uhlmann
+  type: paper
+  location: Geometric and Functional Analysis 22 (2012), no. 5, 1460-1489; doi:10.1007/s00039-012-0183-6
+  relationship: adapts
+  author_endorsement: n/a
+  note: Adapts the 2D Pestov-identity approach for connections and Higgs fields to an entrywise Frobenius-norm matrix Pestov energy inequality yielding smooth curved 2D boundary-fixing matrix gauge equivalence under K <= 0 and explicit smallness C_P * naSmoothMeffSq < 1 without assuming skew-Hermitian/unitary structure.
+- title: The geodesic X-ray transform with matrix weights
+  authors:
+  - Gabriel P. Paternain
+  - Mikko Salo
+  - Gunther Uhlmann
+  - Hanming Zhou
+  type: paper
+  location: American Journal of Mathematics 141 (2019), no. 6, 1707-1750; doi:10.1353/ajm.2019.0044
+  relationship: adapts
+  author_endorsement: n/a
+  note: Establishes 3D smooth global boundary-fixing matrix gauge equivalence on the cube [-L/2, L/2]^3 by slicing and gluing curved 2D Pestov gauges via linear matrix ODE uniqueness, alongside non-abelian parallel transport and scattering-data gauge invariance in 3D.
+- title: On determination of a gauge field on R^d from its non-abelian Radon transform along oriented straight lines
+  authors:
+  - Roman G. Novikov
+  type: paper
+  location: Journal of the Institute of Mathematics of Jussieu 1 (2002), no. 4, 559-629; doi:10.1017/S1474748002000166
+  relationship: adapts
+  author_endorsement: n/a
+  note: Adapts non-abelian Radon/X-ray boundary-jet determination to global real-analytic gauge equivalence in any dimension d >= 2 for general Banach algebras R without smallness restrictions, using normal-gauge pullbacks and all-order normal jet vanishing.
+completeness:
+  scope: complete
+  note: All 4 comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Formalized Peano-Baker fundamental matrix series over general Banach algebras, curved non-abelian parallel transport and gauge invariance, SU(2) unitary scattering witness, global real-analytic normal-jet gauge equivalence, and curved 2D/3D smooth matrix Pestov energy identities and cube slice gluing.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
+fidelity:
+  divergences: 'None between Palomar.Challenge and Palomar.Solution. Specifically: (1) the smooth 2D and 3D theorems require a C^3 Pestov-admissible transport quotient U satisfying the matrix transport PDE and the explicit coupling bound C_P * naSmoothMeffSq M_mu M_A M_Phi < 1 under K <= 0, without assuming skew-Hermitian/unitary matrices; (2) the global real-analytic theorem assumes smooth normal-gauge pullbacks g_1, g_2 fixing the hyperplane {⟪y, e_0⟫ = 0} that are real-analytic along normal rays; and (3) parallel transport in the SU(2) witness is characterized uniquely via the linear ODE on general smooth cometrics.'
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry and strictly standard axioms.
+alignment:
+  namespace: NonAbelianXRay3DChallenge
+  statements:
+  - source: Smooth curved 2D non-Abelian X-ray gauge equivalence via matrix Pestov identity
+    lean: NonAbelianXRay3DChallenge.nonabelian_smooth_curved_2d_gauge_equiv
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to NonAbelianSmoothPestov3D.naSmooth_curved_2D_gaugeEquiv.
+  - source: Global 3D smooth cube non-Abelian X-ray gauge equivalence via 2D slice gluing
+    lean: NonAbelianXRay3DChallenge.nonabelian_smooth_3d_cube_gauge_equiv
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to NonAbelianSmoothPestov3D.naSmooth_3D_cube_gaugeEquiv.
+  - source: Global real-analytic non-Abelian X-ray gauge equivalence in dimension d >= 2
+    lean: NonAbelianXRay3DChallenge.nonabelian_global_analytic_gauge_equiv_nd
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to NonAbelianGlobalAnalytic3D.naFlatTransport_globalAnalytic_gaugeEquiv.
+  - source: Concrete non-commuting SU(2) unitary transport and scattering-data gauge-invariance witness
+    lean: NonAbelianXRay3DChallenge.nonabelian_su2_unitary_scattering_witness
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to NonAbelianXRay3D.nonAbelian_su2_witness via twoSidedLinearODE_eq_zero_univ.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []
