@@ -124,21 +124,21 @@ noncomputable def su2WitnessGauge : NAGauge 3 Op4 where
   smoothUInv := ((Real.contDiff_cos.comp (contDiff_const.mul (contDiff_const.sub (contDiff_id.inner ℝ contDiff_id)))).smul contDiff_const).sub
     ((Real.contDiff_sin.comp (contDiff_const.mul (contDiff_const.sub (contDiff_id.inner ℝ contDiff_id)))).smul contDiff_const)
   mul_inv x := by
-    have hI : su2GenI * su2GenI = -1 := by ext v i; fin_cases i <;> simp [su2GenI]
-    set t := (Real.pi / 2) * (1 - ⟪x, x⟫)
-    have h1 : (Real.cos t • (1 : Op4) + Real.sin t • su2GenI) * (Real.cos t • (1 : Op4) - Real.sin t • su2GenI) =
-        (Real.cos t ^ 2 + Real.sin t ^ 2) • (1 : Op4) := by
-      simp only [add_mul, mul_sub, smul_mul_smul_comm, one_mul, mul_one, hI, smul_neg]
-      rw [← sub_eq_add_neg, sub_neg_eq_add, add_sub_assoc, sub_self, add_zero, ← add_smul, sq, sq]
-    rw [h1, Real.cos_sq_add_sin_sq, one_smul]
+    have hcs := Real.cos_sq_add_sin_sq ((Real.pi / 2) * (1 - ⟪x, x⟫))
+    rw [real_inner_self_eq_norm_sq] at hcs
+    ext v i; fin_cases i
+    · simp [su2GenI]; linear_combination v.ofLp 0 * hcs
+    · simp [su2GenI]; linear_combination v.ofLp 1 * hcs
+    · simp [su2GenI]; linear_combination v.ofLp 2 * hcs
+    · simp [su2GenI]; linear_combination v.ofLp 3 * hcs
   inv_mul x := by
-    have hI : su2GenI * su2GenI = -1 := by ext v i; fin_cases i <;> simp [su2GenI]
-    set t := (Real.pi / 2) * (1 - ⟪x, x⟫)
-    have h1 : (Real.cos t • (1 : Op4) - Real.sin t • su2GenI) * (Real.cos t • (1 : Op4) + Real.sin t • su2GenI) =
-        (Real.cos t ^ 2 + Real.sin t ^ 2) • (1 : Op4) := by
-      simp only [sub_mul, mul_add, smul_mul_smul_comm, one_mul, mul_one, hI, smul_neg]
-      rw [← sub_eq_add_neg, sub_neg_eq_add, add_sub_assoc, add_comm (Real.cos t * Real.sin t • su2GenI), sub_self, add_zero, ← add_smul, sq, sq]
-    rw [h1, Real.cos_sq_add_sin_sq, one_smul]
+    have hcs := Real.cos_sq_add_sin_sq ((Real.pi / 2) * (1 - ⟪x, x⟫))
+    rw [real_inner_self_eq_norm_sq] at hcs
+    ext v i; fin_cases i
+    · simp [su2GenI]; linear_combination v.ofLp 0 * hcs
+    · simp [su2GenI]; linear_combination v.ofLp 1 * hcs
+    · simp [su2GenI]; linear_combination v.ofLp 2 * hcs
+    · simp [su2GenI]; linear_combination v.ofLp 3 * hcs
 
 /-- **Curved 2D Smooth Non-Abelian X-Ray Gauge Equivalence (Matrix Pestov Energy Method, Zero Analyticity/Unitarity):**
 on `(Q_L, e^{2μ} I₂)` with non-positive Gaussian curvature `K ≤ 0`, `e^{-μ} ≤ M_μ`, Poincaré constant
