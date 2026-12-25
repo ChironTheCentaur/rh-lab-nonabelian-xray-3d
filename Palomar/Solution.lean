@@ -201,6 +201,7 @@ private lemma naTransportEps_eq {d : ℕ} {R : Type*} [NormedRing R] [NormedAlge
     have h2 := MathlibExt.Analysis.Scattering.NonAbelianXRay3D.naTransport_hasDerivAt hG hR (toExtConn C) q s
     convert h1.sub h2 using 1
     simp only [mul_zero, add_zero, mul_sub]
+    rfl
   have hzero := MathlibExt.Analysis.ODE.LinearMatrixODE.twoSidedLinearODE_eq_zero_univ hL continuous_const hZd hZ0 t
   exact sub_eq_zero.mp hzero
 
@@ -364,7 +365,7 @@ theorem nonabelian_su2_unitary_scattering_witness
       (∀ s ∈ Set.Icc 0 T, ‖(hamFlowEps (metricHam G) hR s q).1‖ ≤ R₀) →
       ‖q.1‖ = 1 → ‖(hamFlowEps (metricHam G) hR T q).1‖ = 1 →
       naTransportEps G hR C₂ q T = naTransportEps G hR C₁ q T) := by
-  letI : CompleteSpace Op4 := FiniteDimensional.completeSpace ℝ Op4
+  have : CompleteSpace Op4 := FiniteDimensional.completeSpace ℝ Op4
   let hG' := toExtCometric hG
   have hw := MathlibExt.Analysis.Scattering.NonAbelianXRay3D.nonAbelian_su2_witness hG' hR
   refine ⟨hw.1, hw.2.1, fun q t => ?_, fun q hq T hT hball hq1 hqT => ?_⟩
